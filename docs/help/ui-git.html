@@ -20,6 +20,7 @@
 <p>EGridFlow can work with diagrams that are kept in a Git repository, such as one on GitHub. The same repository can be used from your computer and your phone.</p>
 <p>Choose <strong>Git repositories</strong> in the menu on the left to start.</p>
 <h2>Add a repository</h2>
+<p style="margin-top:1.5em"><img src="images/add-repo.png" width="800" height="500" style="max-width:100%;height:auto;border:1px solid #c8ccd0" alt="Add repository form"></p>
 <ol>
 <li>Tap <strong>+</strong>.</li>
 <li>Enter the address of the repository. It must be an <code>https://</code> address.</li>
@@ -50,14 +51,36 @@
 <h2>Remove a repository</h2>
 <p>Removing a repository from the list deletes its copy on the device, with every file in it. Changes that you did not push are lost. The repository on the server is not touched.</p>
 <h2>Move your repositories to another device</h2>
-<p>In the menu of the repository list, choose <strong>Export</strong> to save your list as a file. On the other device, choose <strong>Import</strong>.</p>
+<p>In the menu of the repository list, choose <strong>Export repositories...</strong> to save your list as a file. On the other device, choose <strong>Import repositories...</strong>.</p>
 <ul>
 <li>You choose which repositories go into the file.</li>
 <li>Access tokens are <strong>not</strong> included, unless you tick <strong>Include access tokens</strong>.</li>
 <li>If you include tokens, the file is encrypted with a passphrase that you choose, with at least 8 characters. The passphrase cannot be recovered. If you lose it, the file can't be opened.</li>
 <li>Delete the file when you are done. A file with tokens is as sensitive as the tokens.</li>
 </ul>
+<h3>Export step by step</h3>
+<p style="margin-top:1.5em"><img src="images/repo-export-walkthrough.gif" width="800" height="500" style="max-width:100%;height:auto;border:1px solid #c8ccd0" alt="Exporting repositories: open the menu of the repository list and choose Export repositories, check the repositories and enter the passphrase twice, wait while the file is prepared, then read where the file was saved."></p>
+<ol>
+<li>Open the menu of the repository list and choose <strong>Export repositories...</strong>.</li>
+<li>Check the repositories to put in the file.</li>
+<li>To take the access tokens along, tick <strong>Include access tokens</strong>. Then enter a passphrase, and enter it again to confirm.</li>
+<li>Tap <strong>Export</strong>. Wait while the file is prepared. <strong>Cancel</strong> stops the export.</li>
+<li>The app tells you that the file is saved in your Downloads folder, as <code>repositories.json</code>. If a file with that name is already there, a number is added, for example <code>repositories (1).json</code>.</li>
+<li>Tap <strong>Share...</strong> to send the file to another device, or tap <strong>OK</strong> and copy it there yourself.</li>
+</ol>
 <p>On import, the app clones each repository again. The files themselves are not in the export file.</p>
+<h3>Import step by step</h3>
+<p style="margin-top:1.5em"><img src="images/repo-import-walkthrough.gif" width="800" height="500" style="max-width:100%;height:auto;border:1px solid #c8ccd0" alt="Importing repositories: open the menu on the left and choose Git repositories, open the repository list menu and choose Import repositories, pick the exported file, enter the passphrase, check the repositories to copy, wait while they are copied, read the result, then open a repository and its menu."></p>
+<ol>
+<li>Open the menu on the left and tap <strong>Git repositories</strong>.</li>
+<li>Open the menu of the list and choose <strong>Import repositories...</strong>.</li>
+<li>Pick the export file, for example <code>repositories.json</code>.</li>
+<li>If the file holds tokens, enter its passphrase.</li>
+<li>Under <strong>Repositories to copy to this device</strong>, check the ones you want. Each shows whether it comes <strong>With a token</strong>.</li>
+<li>Wait while the repositories are copied. <strong>Cancel</strong> stops the import.</li>
+<li>Read the result, which says how many repositories were copied and how many tokens were saved, and tap <strong>OK</strong>.</li>
+<li>Tap a repository to see its diagrams. Its menu has <strong>Open from device...</strong>, <strong>Pull</strong>, <strong>Commit...</strong>, <strong>Push</strong> and <strong>Sign in...</strong>.</li>
+</ol>
 
 <div class="pager"><a href="ui-analysis.html">&larr; Running analyses and reading results</a><a href="ui-pro.html">Pro and trial &rarr;</a></div>
 </main>
