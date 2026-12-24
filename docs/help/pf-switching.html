@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switches - EGridFlow for Android</title>
+<meta name="description" content="Breakers, disconnectors, fuses, reclosers and ground switches in EGridFlow: properties, how open and closed switches change the network, and their use in analyses.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html" aria-current="page">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Switches</h1>
+<p>A switch opens or closes a connection. The palette has five tools, and they differ only in the <em>Switch Type</em> and the symbol: Breaker, Disconnector, Fuse, Recloser and Ground Switch.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Switch Type</td><td>Circuit breaker</td><td>Circuit breaker, disconnector, load break switch, fuse, recloser or ground switch.</td></tr><tr><td>Open</td><td>No</td><td>An open switch breaks the connection. Open and close it to study a switching state.</td></tr><tr><td>Retained</td><td>No</td><td>From CIM files: it says that the switch is kept as a branch when a node-breaker model is reduced to a bus-branch model.</td></tr><tr><td>Rated Current [A]</td><td>2000</td><td>The continuous current the switch carries.</td></tr><tr><td>Interrupting Rating [kA]</td><td>40</td><td>The largest fault current the switch can break. Compare it with the short circuit result yourself; the report does not.</td></tr></table></div>
+<h2>How switches shape the network</h2>
+<ul><li>An <strong>open</strong> switch breaks the connection. If it splits a drawn busbar, the two halves are different electrical buses with their own voltages in the results.</li><li>A part of the network that is cut off from every source by open switches is de-energized and left out of the calculation. Without this, an open breaker or a spare busbar would make the load flow diverge.</li><li>A switch that is <strong>not in service</strong> is left out of the analyses like any other element.</li><li>Closed and open states are those of the diagram when you tap Run.</li></ul>
+<h2>Contingency analysis and switches</h2>
+<p>The contingency analysis takes out <em>branches, transformers and generators</em>. To study the loss of a busbar section or of a bay, open its switches and run the analysis on the changed diagram, or choose the elements of the bay in the list of further elements.</p>
+<p>The Android contingency analysis never closes or opens a switch by itself. Remedial switching is a desktop feature.</p>
+
+<div class="pager"><a href="pf-topology.html">&larr; Network, bus, external feed, load</a><a href="pf-branches.html">Lines, HVDC and transformers &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

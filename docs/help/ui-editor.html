@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The diagram editor - EGridFlow for Android</title>
+<meta name="description" content="How to build a single-line diagram in EGridFlow for Android: the palette, adding and connecting elements, editing data, and how the diagram becomes a network.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html" aria-current="page">User interface</a><a href="pf-basics.html">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">User interface</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="ui-start.html">Getting started</a></li><li><a href="ui-files.html">Files, folders and settings</a></li><li><a href="ui-editor.html" aria-current="page">The diagram editor</a></li><li><a href="ui-analysis.html">Running analyses and reading results</a></li><li><a href="ui-git.html">Git repositories</a></li><li><a href="ui-pro.html">Pro and trial</a></li></ol></details>
+
+<h1>The diagram editor</h1>
+<p>The editor opens an <code>.sld</code> file. A single-line diagram shows a three-phase network as one line per connection. The file holds two things: the <strong>drawing</strong> (where each symbol is, how connections bend) and the <strong>network</strong> (the electrical data that the analyses read). Editing a symbol's data changes the network; moving a symbol changes only the drawing.</p>
+<h2>Parts of the screen</h2>
+<div class="wide"><table><tr><th>Part</th><th>What it is for</th></tr><tr><td>Canvas</td><td>Where the network is drawn. Pinch to zoom and drag empty canvas to pan.</td></tr><tr><td>Palette</td><td>The tools for placing elements, in groups (below).</td></tr><tr><td>Toolbar</td><td>The commands for the selected symbols, among them <strong>Rotate</strong> and <strong>Mirror</strong>, and the analysis button.</td></tr><tr><td>Drawer</td><td>Holds the <strong>Results</strong> tab with the summary and tables of the last analysis. See <a href="ui-analysis.html">Running analyses</a>.</td></tr><tr><td>Properties</td><td>The data of the selected element: see the pages of <a href="pf-models.html">Models</a> for each property, its unit and its default.</td></tr></table></div>
+<h2>The palette</h2>
+<div class="wide"><table><tr><th>Group</th><th>Elements</th><th>Model page</th></tr><tr><td>Topology</td><td>Bus, External Feed, Load</td><td><a href="pf-topology.html">Network, bus, external feed, load</a></td></tr><tr><td>Switching</td><td>Breaker, Disconnector, Fuse, Recloser, Ground Switch</td><td><a href="pf-switching.html">Switches</a></td></tr><tr><td>Branches</td><td>AC Line, HVDC Line, 2-Winding Transformer, 3-Winding Transformer</td><td><a href="pf-branches.html">Lines, HVDC and transformers</a></td></tr><tr><td>Generation and Storage</td><td>Generator, Battery, Inverter</td><td><a href="pf-sources.html">Generator, battery, inverter</a></td></tr><tr><td>Reactive Compensation</td><td>Shunt Capacitor, Shunt Reactor, SVC, STATCOM</td><td><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></td></tr></table></div>
+<h2>Default names</h2>
+<p>A new element gets a default name from its kind and a number, such as <code>PCB1</code> or <code>T2</code>. The names shown in the diagram and in every result table are these names, so rename elements you will want to find again. Names need not be unique, but results are easier to read if they are.</p>
+<div class="wide"><table><tr><th>Element</th><th>Default name starts with</th></tr><tr><td>Breaker</td><td>PCB</td></tr><tr><td>Disconnector</td><td>SW</td></tr><tr><td>Fuse</td><td>F</td></tr><tr><td>Transformer</td><td>T</td></tr><tr><td>Shunt reactor</td><td>IND</td></tr><tr><td>Shunt capacitor</td><td>CAP</td></tr><tr><td>SVC</td><td>SVC</td></tr></table></div>
+<h2>Adding, connecting and editing</h2>
+<ol>
+<li><strong>Add.</strong> Choose an element in the palette and tap on the canvas where it should go. A new element has default data (see its model page).</li>
+<li><strong>Connect.</strong> Lines, transformers and switches are drawn between elements: a connection joins the connection points of the two things it links. An element is not part of the network until it is connected.</li>
+<li><strong>Edit the data.</strong> Select the element to see its properties and change them. A value that is wrong or missing is the commonest reason that an analysis gives a strange result or fails.</li>
+<li><strong>Rotate and mirror.</strong> Select a symbol and use the <strong>Rotate</strong> and <strong>Mirror</strong> buttons of the toolbar. Each symbol turns on its own place; connections stay attached. These change only the drawing.</li>
+<li><strong>Move.</strong> Drag a symbol to move it. Connections stay attached. A busbar can be made longer or shorter; every other symbol has a fixed size.</li>
+</ol>
+<h2>From drawing to network</h2>
+<p>EGridFlow models substations as <strong>node-breaker</strong> diagrams: a busbar and the switches between its parts are drawn as they are, and the analyses work out the electrical buses from them.</p>
+<ul><li>A drawn busbar that has an <strong>open switch</strong> in it is <strong>two</strong> electrical buses. Close the switch and it is one.</li><li>A part of the network that an open switch or an out-of-service element cuts off from every source is <strong>de-energized</strong>. It is left out of the calculation and reported as such.</li><li>Open and close a switch in its properties to study a switching state. An element set <strong>not in service</strong> is left out of every analysis without being deleted.</li><li>Every electrically connected part (island) that you solve needs a reference: an external feed in mode SLACK, or a slack bus.</li></ul>
+<h2>Before you analyze</h2>
+<ul><li>Give every line and transformer an impedance, and ratings (A, B, C) if you want loadings. A branch without a rating cannot be shown overloaded.</li><li>Give every bus its nominal voltage and voltage limits, if you want violations judged against your own range.</li><li>Give every load its P and Q, and every generator its P and voltage setpoint and its real limits.</li><li>For short circuit, give the sources their impedances or reactances: see <a href="pf-shortcircuit.html">Short circuit</a>.</li></ul>
+<div class="note">The analysis runs on a <strong>copy</strong> of the diagram taken when you tap Run, so you may keep editing while it runs. Results describe that copy. If you change the diagram afterwards the results are marked out of date.</div>
+
+<div class="pager"><a href="ui-files.html">&larr; Files, folders and settings</a><a href="ui-analysis.html">Running analyses and reading results &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

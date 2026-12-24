@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shunt, SVC and STATCOM - EGridFlow for Android</title>
+<meta name="description" content="Shunt capacitors and reactors, the static var compensator and the STATCOM in EGridFlow: properties, defaults and use in the analyses.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html" aria-current="page">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Shunt, SVC and STATCOM</h1>
+<h2 id="shunt">Shunt Capacitor and Reactor</h2>
+<p>A shunt compensator gives or takes reactive power at a bus. A capacitor raises the voltage and a reactor lowers it. The palette has a tool for each; both are the same kind of element with a different <em>Shunt Type</em>.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Shunt Type</td><td>Capacitor</td><td>Capacitor, reactor or harmonic filter.</td></tr><tr><td>Control Mode</td><td>Fixed</td><td>Fixed, or switched in steps to hold a voltage (discrete), or continuous.</td></tr><tr><td>Power per Step (P, Q) [MW, Mvar]</td><td>0, 0</td><td>The power of one step at nominal voltage.</td></tr><tr><td>Maximum Steps</td><td>1</td><td>The number of steps in the bank.</td></tr><tr><td>Connected Steps</td><td>1</td><td>The steps that are on.</td></tr><tr><td>Voltage Thresholds (Low, High) [kV]</td><td>110, 120</td><td>For a controlled shunt: it switches steps to keep the voltage between the two values.</td></tr></table></div>
+<h2 id="svc">SVC</h2>
+<p>A static var compensator holds the voltage of a bus by giving or taking reactive power, within a range, along a droop line.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Voltage Setpoint [kV]</td><td>115</td><td>The voltage it holds.</td></tr><tr><td>Droop Slope [pu]</td><td>0.03</td><td>How far the voltage may fall from the setpoint over the whole range of the SVC.</td></tr><tr><td>Reactive Power Limits (Min, Max) [Mvar]</td><td>-100, 100</td><td>Negative takes reactive power; positive gives it.</td></tr><tr><td>Reactive Power Output [Mvar]</td><td></td><td>The reactive output of the SVC.</td></tr></table></div>
+<h2 id="statcom">STATCOM</h2>
+<p>A STATCOM is a converter that holds the voltage of a bus with reactive current. Unlike an SVC its range does not fall with the voltage.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Voltage Setpoint [kV]</td><td>115</td><td>The voltage it holds.</td></tr><tr><td>Reactive Power Limits (Min, Max) [Mvar]</td><td>-100, 100</td><td>The range of reactive power.</td></tr><tr><td>Max Current [kA]</td><td>1.0</td><td>The largest current of the converter.</td></tr><tr><td>Coupling Reactance [&Omega;]</td><td>10</td><td>The reactance between the converter and the bus.</td></tr></table></div>
+<ul>
+<li>The short circuit analysis leaves SVCs and STATCOMs out of the fault current, and the IEC 60909-0 method names STATCOMs among what it leaves out.</li>
+<li>Regulation of tap changers and SVCs has not been checked against an independent tool: see <a href="pf-reference.html#validation">Validation</a>.</li>
+</ul>
+<p class="updated">Properties that appear in the file but that only the desktop program uses (study cases, time series and voltage stability) are not listed here. They are kept when you open and save the diagram.</p>
+<div class="pager"><a href="pf-sources.html">&larr; Generator, battery, inverter</a><a href="pf-loadflow.html">Load flow &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitivity analysis - EGridFlow for Android</title>
+<meta name="description" content="The DC sensitivity analysis in EGridFlow for Android: PTDF, LODF and OTDF, every setting and how to read the results.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html" aria-current="page">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Sensitivity analysis</h1>
+<div class="note"><strong>Pro.</strong> The first time you run it, a free 30-day trial of Pro starts. See <a href="ui-pro.html">Pro and trial</a>.</div>
+<h2>1. What it answers</h2>
+<p>If something changes a little, what moves, and by how much? A sensitivity is the ratio of an effect to a cause: MW on a line per MW transferred. On Android the analysis gives the <strong>DC distribution factors</strong>: which branches carry a power transfer, and where the flow of a lost element goes. They answer in one step what would otherwise take many load flows, so they are used to rank, screen and plan.</p>
+<div class="note">The AC sensitivities (loss factors, what moves a bus voltage, the effect of one change) are <strong>desktop only</strong>.</div>
+<h2>2. When to use it, and when not</h2>
+<ul><li>Use it to see which lines carry a power transfer (PTDF) and where the flow of a lost line goes (LODF).</li><li>Use it to screen many cases quickly, then confirm the ones that matter with a load flow or a contingency analysis.</li><li>Do not use the DC factors for voltages, reactive power or losses: they ignore all three.</li></ul>
+<h2>3. What you need before you run</h2>
+<ul><li>A diagram with a slack bus.</li><li>Reactances on every branch: a branch with zero reactance stops the analysis with an error that names it.</li><li>Ratings on branches if you want loadings after an outage.</li></ul>
+<h2>4. Theory in brief</h2>
+<p>The DC approximation treats the network as a linear one: flows depend on reactance and angle differences only, voltages are 1 pu, resistance and reactive power are ignored. Under it:</p>
+<ul><li><strong>PTDF</strong> (power transfer distribution factor): the share of a transfer of 1 MW from one bus to another that flows on each branch.</li><li><strong>LODF</strong> (line outage distribution factor): the share of a lost line&rsquo;s flow that moves onto each remaining branch.</li><li><strong>OTDF</strong>: the PTDFs after an outage, the two combined.</li></ul>
+<h2>5. Settings</h2>
+<div class="wide"><table><tr><th>Study</th><th>Gives</th><th>Fields it uses</th></tr><tr><td>Transfer factors (PTDF)</td><td>The share of a transfer that flows on each branch: 0.25 means 25 MW of every 100 MW. A negative value is against the From to To direction.</td><td>Power injected at, taken out at</td></tr><tr><td>Outage flows and factors (LODF)</td><td>The flows before and after the outage of the chosen elements, and the change and loading. LODF is shown only when exactly one line or two-winding transformer is chosen.</td><td>Outage elements; Rating for loading after an outage</td></tr><tr><td>Transfer factors after an outage (OTDF)</td><td>Both of the above together.</td><td>All of the above</td></tr></table></div>
+<h3>Transfer</h3>
+<p><em>Power injected at</em> and <em>taken out at</em>: two different buses, or for the second the choice <em>The slack buses</em>. Taken out at the slack buses gives shift factors.</p>
+<h3>Outage</h3>
+<ul><li><strong>Outage elements:</strong> choose one or more lines, transformers, generators, loads or other elements. They go out <em>together</em>. A reference feed cannot be taken out.</li><li><strong>Rating for loading after an outage:</strong> Rate A, B or C. Rate A stands in for a missing Rate B or C.</li></ul>
+<h2>6. Reading the results</h2>
+<p>The report starts with the study, the method (<em>DC approximation: no voltages, reactive power or losses</em>) and what was chosen: <em>Injected at</em>, <em>Taken out at</em>, <em>Out</em>. For an outage it also says how many branches are overloaded after it, which tier loading is measured against, and how many branches have no rating.</p>
+<div class="wide"><table><tr><th>Table</th><th>Columns</th></tr><tr><td>PTDF</td><td>Branch, From, To, Base flow (MW), PTDF.</td></tr><tr><td>LODF</td><td>Branch, Base flow (MW), LODF (for one outaged element), Flow after (MW), Change (MW), Rating (MVA), Loading after (%).</td></tr><tr><td>OTDF</td><td>Branch, Flow after outage (MW), PTDF before, OTDF, Loading after.</td></tr><tr><td>Cut off</td><td>Buses cut off from every slack bus by the outage. No factors are given then, and the summary says so.</td></tr></table></div>
+<ul><li>Loading is active power against the chosen rating. Three-winding transformers use the winding&rsquo;s Rate A.</li><li>The slack buses make up lost generation and load.</li><li>Tap a row to find the branch on the diagram.</li><li>Confirm important cases with a load flow: the DC approximation has no voltages, reactive power or losses.</li></ul>
+<h2>7. Worked example</h2>
+<p>Take the three bus network of the load flow example with reactances 0.06 (1&ndash;2), 0.24 (1&ndash;3) and 0.18 (2&ndash;3) pu. Transfer 1 MW from bus 2 to bus 1. The power splits between two paths: directly on line 1&ndash;2 (x = 0.06), and round the loop 2&ndash;3&ndash;1 (x = 0.18 + 0.24 = 0.42). The flow divides in inverse proportion to reactance: PTDF(1&ndash;2) = 0.42 / (0.06 + 0.42) = 0.875, and PTDF(2&ndash;3) = PTDF(3&ndash;1) = 0.125. The same split tells you the outage factor: if line 1&ndash;2 is lost, its whole flow goes round the loop. The figures are a hand calculation; run the study on that diagram to compare.</p>
+<h2>8. Checks and warnings</h2>
+<ul><li><strong>Both ends of the transfer are on one electrical bus:</strong> nothing flows. Choose different buses.</li><li><strong>Branches without a rating:</strong> their loading after an outage cannot be given.</li><li><strong>The outage cuts buses off from every slack bus:</strong> there are no factors; the buses are listed.</li><li><strong>A chosen element or bus is no longer in the diagram:</strong> choose it again.</li></ul>
+<h2>9. Limitations</h2>
+<ul><li>DC factors ignore resistance, voltage magnitudes and reactive power. They are approximations and do not give losses or voltages.</li><li>The slack buses take up every lost injection.</li><li>Outages that split the network are reported but not calculated.</li></ul>
+<h2>Related</h2>
+<ul><li>Wood, A. and Wollenberg, B., <em>Power Generation, Operation and Control</em>: distribution factors.</li><li>Christie, R., Wollenberg, B., Wangensteen, I., <em>Transmission management in the deregulated environment</em>, Proceedings of the IEEE, 88(2), 2000.</li></ul>
+<div class="pager"><a href="pf-contingency.html">&larr; Contingency analysis</a><a href="pf-reference.html">Reference: definitions, limits, methods &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

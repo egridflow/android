@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contingency analysis - EGridFlow for Android</title>
+<meta name="description" content="The contingency analysis in EGridFlow for Android: N-1 and N-2 outages, how lost power is made up, every setting and how to read the outage ranking.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html" aria-current="page">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Contingency analysis</h1>
+<div class="note"><strong>Free up to 30 buses.</strong> A larger network starts the free 30-day trial of Pro, and needs Pro after it. See <a href="ui-pro.html">Pro and trial</a>.</div>
+<h2>1. What it answers</h2>
+<p>If one element fails, is the network still secure? A contingency is the loss of an element (a line, a transformer, a generator). The program takes each one out in turn, solves a load flow for what is left, and reports what goes wrong: overloaded branches, voltages out of limits, load that can no longer be supplied, or a calculation that does not converge.</p>
+<h2>2. When to use it, and when not</h2>
+<ul><li>Use it to see whether the network meets the <strong>N-1</strong> criterion: it still works after the loss of any single element. Add the pairs (N-2) for double circuits and the like.</li><li>Do not use it for faults (see Short circuit) or for what happens in the seconds after the loss. It is a steady-state result after the network has settled.</li><li>Outage groups, remedial actions and N-1-1 are desktop features. See <a href="pf-reference.html#desktop">What only the desktop program does</a>.</li></ul>
+<h2>3. What you need before you run</h2>
+<ul><li>A base case that the load flow solves. If the base case does not converge, nothing meaningful follows.</li><li>Ratings, ideally Rate A, B and C on branches and voltage limits on buses. A violation cannot be found for a limit that is not there.</li><li>For the make-up of lost power: generator active power limits, and participation factors if you choose that option.</li></ul>
+<h2>4. Theory in brief</h2>
+<p>For each outage the element is removed (or the generator disconnected) and the load flow is solved again from the base case. The result is compared with the base case, because a violation that already exists before the outage is not caused by it. The program therefore tells three cases apart: a <strong>new</strong> violation, a <strong>worse</strong> one, and one that is only the <strong>base case&rsquo;s</strong>.</p>
+<p>When a generator or an infeed is lost, power balance must be restored. That power is picked up by the other generators according to the rule you choose; changes in losses go to the slack bus.</p>
+<p>The number of cases grows quickly:</p>
+<div class="wide"><table><tr><th>Outages in the list (n)</th><th>N-1 cases</th><th>N-2 cases (all pairs)</th></tr><tr><td>10</td><td>10</td><td>45</td></tr><tr><td>50</td><td>50</td><td>1,225</td></tr><tr><td>200</td><td>200</td><td>19,900</td></tr></table></div>
+<p>The number of pairs is n(n&minus;1)/2. This is why the report lists only the most serious cases. An outage can also split the network into islands. An island with no generator or slack has no supply, and its load counts as lost load.</p>
+<h2>5. Settings</h2>
+<h3>Solver settings</h3>
+<p>The first page asks for the load flow settings behind every outage: tolerance, maximum iterations, reactive limits, flat start. See <a href="pf-loadflow.html">Load flow</a>.</p>
+<h3>Which outages</h3>
+<div class="wide"><table><tr><th>Choice</th><th>Default</th><th>Meaning</th></tr><tr><td>Every line and two-winding transformer</td><td>On</td><td>Each one goes out alone.</td></tr><tr><td>Every three-winding transformer</td><td>Off</td><td>Each one goes out alone.</td></tr><tr><td>Every generator</td><td>Off</td><td>Each one goes out alone.</td></tr><tr><td>Further elements</td><td>None</td><td>A list of other elements to take out one at a time: loads, shunts, feeds, batteries, inverters, HVDC converters. Check the ones you want.</td></tr><tr><td>Also take out every two of them together (N-2)</td><td>Off</td><td>For n single outages there are n(n&minus;1)/2 pairs. The number of outages is shown; <strong>one run takes 50,000 at most</strong>.</td></tr></table></div>
+<h3>Limits and make-up</h3>
+<div class="wide"><table><tr><th>Field</th><th>Default</th><th>Meaning</th></tr><tr><td>Overload above (%)</td><td>100</td><td>The loading beyond which a branch counts as overloaded.</td></tr><tr><td>Rating after an outage</td><td>Rate A</td><td>The tier that outage cases are measured against. The base case is judged against Rate A. A branch with no Rate B or C uses Rate A.</td></tr><tr><td>Lost power is made up by</td><td>The slack bus alone</td><td>Who gives the output that an outage takes away, or gives less when it takes load.</td></tr></table></div>
+<p>The choices of <em>Lost power is made up by</em>:</p>
+<ul><li><strong>The slack bus alone.</strong></li><li><strong>Generators, by participation factor:</strong> in proportion to the Participation Factor of each generator. A generator with 0 does not take part; at least one needs a factor above 0.</li><li><strong>Generators, by rated power:</strong> in proportion to Rated Power.</li><li><strong>Generators, by headroom:</strong> in proportion to the room left to the active power limit (upper when more is needed, lower when less).</li></ul>
+<p>Generators stay within their active power limits; what one cannot take is shared among the others. What none can take goes to the slack bus. External feeds do not take part in the shares, and changes of the losses always go to the slack bus.</p>
+<h2>6. Reading the results</h2>
+<p>Outages are listed from the most serious down: no solution, then load lost (most first), then new or worse violations (highest score first), then only violations that the base case has, then secure.</p>
+<h3>Summary</h3>
+<div class="wide"><table><tr><th>Entry</th><th>Meaning</th></tr><tr><td>Base case converged</td><td>Whether the load flow of the intact network converged.</td></tr><tr><td>Outages studied</td><td>How many, and how many did not converge, lose load, have new or worse violations, have only base case violations, or are secure.</td></tr><tr><td>Lost power made up by</td><td>The choice you made.</td></tr><tr><td>Beyond generator limits</td><td>Outages where the generators could not take up all of the lost power; the rest went to the slack bus.</td></tr><tr><td>Outaged on a slack bus</td><td>Generators on a slack bus: their outage shows no shortage, as the slack bus goes on giving what is needed.</td></tr><tr><td>Outage loading measured against</td><td>The rating tier used for outages.</td></tr><tr><td>Listed</td><td>The tables list the 300 most serious outages of the number studied.</td></tr><tr><td>Time</td><td>How long the run took.</td></tr></table></div>
+<h3>Outages table</h3>
+<div class="wide"><table><tr><th>Column</th><th>Meaning</th></tr><tr><td>Outage</td><td>What was taken out.</td></tr><tr><td>Rank</td><td>The place in the ranking above.</td></tr><tr><td>Kind</td><td>N-1 or N-2.</td></tr><tr><td>Result</td><td>Diverged (no solution), Violations, As base case, Secure, or Converged.</td></tr><tr><td>New or worse</td><td>The number of violations that the base case does not have or that the outage makes worse.</td></tr><tr><td>In base case</td><td>Violations that the base case already has.</td></tr><tr><td>Worst new or worse</td><td>The most serious one.</td></tr><tr><td>Score</td><td>The points of overload (above the threshold) of new overloads, plus 500 for every pu of voltage past its limit of new voltage violations (0.01 pu = 5). For worse violations only what the outage adds counts. The score only orders outages; it is not a standard index.</td></tr><tr><td>Max loading (% of tier), Min V (pu)</td><td>The highest loading and the lowest voltage after the outage.</td></tr><tr><td>Beyond limits (MW)</td><td>Shown when it applies. Positive: more output was needed than the generators could give. Negative: less.</td></tr></table></div>
+<h3>Violations table</h3>
+<p>For each outage: <em>Outage, Element, Violation</em> (Overload, Low voltage or High voltage), <em>Compared with base</em> (New or Worse), <em>Value, Base case, Unit</em>.</p>
+<p><strong>New</strong> means that the base case keeps the limit. <strong>Worse</strong> means that the base case breaks it and the outage adds more than 1 point of loading or 0.005 pu of voltage. Anything else counts as <strong>In base case</strong>.</p>
+<h3>Looking at one outage</h3>
+<p>Tap an outage row, or choose it in <em>Diagram shows</em>. The diagram then shows the voltages and loadings of that outage, with the elements that are out of service marked. The base case is one choice away.</p>
+<h2>7. Checks and warnings</h2>
+<ul><li><strong>Outaged on a slack bus:</strong> a generator at the slack bus was taken out; its power is supplied by the slack itself, which is not realistic.</li><li><strong>Beyond generator limits:</strong> the make-up asked more of the generators than their limits allow.</li><li><strong>Listed:</strong> only the most serious cases are shown.</li><li>A message that an element is <strong>no longer in the diagram</strong> means a selection refers to something you deleted. Choose it again.</li></ul>
+<h2>8. Limitations and assumptions</h2>
+<ul><li>Steady state after the outage. No transients, no protection operation, no cascading beyond the cases you ask for.</li><li>The loss of an element is a clean disconnection at both ends.</li><li>Results are only as complete as the ratings: an unrated branch cannot be shown overloaded.</li><li>Every outage gets a full load flow; there is no screening that skips cases.</li></ul>
+<h2>Related</h2>
+<ul><li>Wood, A. and Wollenberg, B., <em>Power Generation, Operation and Control</em>, Wiley: security analysis.</li><li>Your regulator's or utility's planning standard for the N-1 criteria that apply to you.</li></ul>
+<div class="pager"><a href="pf-shortcircuit.html">&larr; Short circuit</a><a href="pf-sensitivity.html">Sensitivity analysis &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

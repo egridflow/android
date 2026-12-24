@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started - EGridFlow for Android</title>
+<meta name="description" content="Make a first diagram in EGridFlow for Android, run an analysis and read the results.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html" aria-current="page">User interface</a><a href="pf-basics.html">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">User interface</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="ui-start.html" aria-current="page">Getting started</a></li><li><a href="ui-files.html">Files, folders and settings</a></li><li><a href="ui-editor.html">The diagram editor</a></li><li><a href="ui-analysis.html">Running analyses and reading results</a></li><li><a href="ui-git.html">Git repositories</a></li><li><a href="ui-pro.html">Pro and trial</a></li></ol></details>
+
+<h1>Getting started</h1>
+<p>EGridFlow for Android draws a power system as a <strong>single-line diagram</strong> and studies it: how power flows, what happens when an element is lost, how large a fault current can become, and how a transfer spreads over the branches. It is written for engineers who may be new to the program, and often to the method too, so each analysis page explains the idea before the settings.</p>
+<h2>What it is, and what it is not</h2>
+<ul>
+<li>It is a <strong>steady-state</strong> tool: load flow, contingency analysis, short circuit and (DC) sensitivity analysis.</li>
+<li>It is not a dynamic simulator. Nothing here follows a swing, a governor or a protection relay in time.</li>
+<li>Protection coordination, arc flash and harmonics are not part of it.</li>
+<li>Every result is only as good as the data. The program checks what it can, and says when it has taken a typical value in place of a missing one.</li>
+</ul>
+<h2>The workflow</h2>
+<div class="wide"><table><tr><th>Step</th><th>What you do</th><th>Where it is explained</th></tr><tr><td>1. Draw</td><td>Place the elements on a diagram and connect them.</td><td><a href="ui-editor.html">The diagram editor</a></td></tr><tr><td>2. Enter data</td><td>Fill in the properties of each element: voltages, impedances, ratings, power.</td><td><a href="pf-models.html">Models</a></td></tr><tr><td>3. Analyze</td><td>Open the analysis wizard, choose an analysis and its settings, and run.</td><td><a href="ui-analysis.html">Running analyses</a></td></tr><tr><td>4. Read the results</td><td>The Results tab holds the summary and the tables; the diagram shows the figures at the elements.</td><td><a href="ui-analysis.html">Reading results</a></td></tr><tr><td>5. Keep and share</td><td>Diagrams are files. Keep them in folders or in a Git repository.</td><td><a href="ui-files.html">Files</a>, <a href="ui-git.html">Git</a></td></tr></table></div>
+<h2>Your first diagram</h2>
+<ol>
+<li>Open the app. It starts on the list of your files.</li>
+<li>Tap the <strong>+</strong> button. It offers <strong>New folder</strong> and <strong>New diagram</strong>.</li>
+<li>Choose <strong>New diagram</strong>, give it a name, and the editor opens.</li>
+<li>Add a bus, then an external feed and a load, and connect them with a line. Give the line an impedance, the load a power, and leave the feed as the <strong>slack</strong> (its default). See <a href="ui-editor.html">The diagram editor</a>.</li>
+<li>Open the analysis wizard, pick <strong>Load flow</strong>, and tap <strong>Run</strong>.</li>
+<li>The diagram now shows the voltage at each bus and the power in each branch. Open the Results tab for the tables.</li>
+</ol>
+<div class="note">A network needs a reference before it can be solved: an external feed set to SLACK (the default), or a slack bus. Every separate electrical island needs its own.</div>
+<h2>Editions</h2>
+<p>The free edition analyzes networks of up to <strong>30 buses</strong> with the load flow and the contingency analysis. <strong>Pro</strong> has no bus limit and adds short circuit and sensitivity analysis. A free 30-day trial of Pro starts by itself the first time that you need it. See <a href="ui-pro.html">Pro and trial</a>.</p>
+<h2>Shared files with the desktop program</h2>
+<p>A diagram is an <code>.sld</code> file. The same file opens in the EGridFlow desktop program, so a diagram drawn on a computer can be checked on a phone and the other way round. The desktop program has more analyses; see <a href="pf-reference.html#desktop">What only the desktop program does</a>.</p>
+<h2>Where to go next</h2>
+<ul><li><a href="ui-files.html">Files, folders and settings</a></li><li><a href="pf-basics.html">Power system basics, units and sign conventions</a>: read this once.</li><li><a href="pf-loadflow.html">Load flow</a>: the first analysis to run on any diagram.</li></ul>
+<div class="pager"><span></span><a href="ui-files.html">Files, folders and settings &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lines, HVDC and transformers - EGridFlow for Android</title>
+<meta name="description" content="The AC line, HVDC link, two-winding and three-winding transformer in EGridFlow: properties, defaults and how the analyses use them.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html" aria-current="page">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Lines, HVDC and transformers</h1>
+<h2 id="line">AC Line</h2>
+<p>An AC line connects two buses with a series impedance and a shunt admittance (line charging).</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Positive-Sequence Impedance (R1, X1) [&Omega;]</td><td>0, 1</td><td>The series resistance and reactance of the <em>whole</em> line.</td></tr><tr><td>Shunt Admittance (G1, B1) [&micro;S]</td><td>0, 0</td><td>The line charging of the whole line, in microsiemens.</td></tr><tr><td>Length [km]</td><td></td><td>Carried with the line. The impedance and admittance are entered for the whole line, so changing the length does not change them.</td></tr><tr><td>Zero-Sequence Impedance (R0, X0) [&Omega;]</td><td>0, 0</td><td>Needed for faults to ground. Where it is missing, a short circuit run names it, or with <em>Assume typical values</em> takes that of the positive sequence.</td></tr><tr><td>Zero-Sequence Shunt Susceptance (B0) [&micro;S]</td><td></td><td>Line charging in the zero sequence.</td></tr><tr><td>Conductor Temperature at End of Fault [&deg;C]</td><td></td><td>Used by the IEC 60909-0 minimum current, which raises the resistance of a line to its temperature at the end of the fault. 0 means not given.</td></tr><tr><td>Continuous Rating (Rate A) [MVA]</td><td></td><td>See <a href="pf-models.html#ratings">Rating tiers</a>.</td></tr><tr><td>Short-Term Rating (Rate B) [MVA]</td><td></td><td></td></tr><tr><td>Emergency Rating (Rate C) [MVA]</td><td></td><td></td></tr></table></div>
+<ul>
+<li>Ratings are in MVA. A rating given in amperes converts as MVA = &radic;3 &times; kV &times; A &divide; 1000.</li>
+<li>A branch with zero reactance stops a sensitivity analysis with an error that names it.</li>
+<li>Line charging matters for light load and long lines: the load flow shows it as a rise of voltage.</li>
+</ul>
+<h2 id="hvdc">HVDC Line and Converters</h2>
+<p>An HVDC link is a line with a converter at each end. The HVDC Line tool draws the line between two converters, which connect to the AC buses.</p>
+<h3>The converter</h3>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Converter Type</td><td>VSC</td><td>VSC (voltage source) or LCC (line commutated).</td></tr><tr><td>Control Mode</td><td>P_Q_AC</td><td>What the converter holds: P and DC voltage (P_V_DC), P and Q at the AC side (P_Q_AC), P and AC voltage (P_V_AC), or a droop.</td></tr><tr><td>Power Setpoint (P, Q) [MW, Mvar]</td><td>0, 0</td><td>The scheduled power at the AC side.</td></tr><tr><td>AC Voltage Setpoint [kV]</td><td>115</td><td>Held in the modes that control the AC voltage.</td></tr></table></div>
+<h3>The line</h3>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Nominal DC Voltage [kV]</td><td>320</td><td>The voltage of the DC circuit.</td></tr><tr><td>DC Resistance [&Omega;]</td><td>1.0</td><td>The resistance of the DC circuit, which gives the losses of the link.</td></tr><tr><td>Power Transfer [MW]</td><td></td><td>The scheduled power through the link.</td></tr></table></div>
+<ul>
+<li>In the load flow an HVDC link is treated as scheduled P and Q injections at its two AC buses.</li>
+<li>Losing one converter in a contingency analysis takes out both ends of its link.</li>
+<li>The IEC 60909-0 and IEEE C37.010 short circuit methods leave HVDC converters out of the fault current.</li>
+</ul>
+<h2 id="t2">Two-Winding Transformer</h2>
+<p>A two-winding transformer joins two buses of different voltage. Its per-unit values are on its own rated power, or on the system base if the rated power is 0.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Rated Power [MVA]</td><td>100</td><td>The rating that the per-unit impedances refer to.</td></tr><tr><td>Primary Rated Voltage [kV]</td><td>115</td><td>The rated voltage of the winding at the first bus.</td></tr><tr><td>Secondary Rated Voltage [kV]</td><td>13.8</td><td>The rated voltage of the winding at the second bus.</td></tr><tr><td>Positive-Sequence Impedance (R1, X1) [pu]</td><td>0, 0.05</td><td>The short-circuit impedance.</td></tr><tr><td>Magnetizing Admittance (G, B) [pu]</td><td>0, 0</td><td>The no-load branch.</td></tr><tr><td>Tap (Ratio, Phase Shift)</td><td>1.0, 0</td><td>The off-nominal ratio and the phase shift in degrees. The phase shift is <strong>entered, not derived from the vector group</strong>: positive means the secondary lags, so Dyn1 is +30 and Dyn11 is &minus;30.</td></tr><tr><td>Primary Winding Connection</td><td>Grounded wye</td><td>Wye, grounded wye, delta, zigzag, grounded zigzag or auto. It decides how the zero sequence passes the transformer.</td></tr><tr><td>Secondary Winding Connection</td><td>Delta</td><td>The same for the other winding.</td></tr><tr><td>Zero-Sequence Impedance (R0, X0) [pu]</td><td>0, 0.05</td><td>For faults to ground.</td></tr><tr><td>Neutral Grounding Impedance [pu]</td><td>0, 0</td><td>An impedance between the neutral and ground.</td></tr><tr><td>Rate A, Rate B, Rate C [MVA]</td><td></td><td>See <a href="pf-models.html#ratings">Rating tiers</a>.</td></tr></table></div>
+<h3>The tap changer</h3>
+<p>A transformer may have a tap changer, shown as a group of its own.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Control Mode</td><td>FIXED</td><td>Fixed, or regulating: voltage regulation, active power flow or reactive power flow.</td></tr><tr><td>Tap Position</td><td></td><td>The present step.</td></tr><tr><td>Neutral Position</td><td></td><td>The step at which the ratio is nominal.</td></tr><tr><td>Step Range (Min, Max)</td><td>-16, 16</td><td>The lowest and highest step.</td></tr><tr><td>Voltage Change per Step [%]</td><td>0.625</td><td>How much each step changes the ratio.</td></tr><tr><td>Phase Shift per Step [&deg;]</td><td></td><td>For a phase shifter.</td></tr><tr><td>Target Voltage [kV]</td><td>115</td><td>The voltage a regulating changer holds.</td></tr><tr><td>Voltage Deadband [kV]</td><td>1.0</td><td>The band around the target in which it does not move.</td></tr><tr><td>Target Active Power Flow [MW]</td><td></td><td>The flow a power-regulating changer holds.</td></tr></table></div>
+<ul>
+<li>A regulating tap changer holds its voltage in the load flow. A fixed off-nominal ratio is not a control.</li>
+<li>IEC 60909-0 applies the correction factor K<sub>T</sub> to the impedance of a two-winding transformer for maximum currents.</li>
+</ul>
+<h2 id="t3">Three-Winding Transformer</h2>
+<p>A three-winding transformer joins three buses through one core. It has a few properties of its own and three windings, each with its own data.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Rated Power [MVA]</td><td>100</td><td>The rating of the transformer as a whole.</td></tr><tr><td>Magnetizing Admittance (G, B) [pu]</td><td>0, 0</td><td>The no-load branch.</td></tr></table></div>
+<h3>Each winding</h3>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Rated Power [MVA]</td><td>100</td><td>The rating of the winding. The impedances of the winding are on it.</td></tr><tr><td>Rated Voltage [kV]</td><td>115</td><td>The rated voltage of the winding.</td></tr><tr><td>Positive-Sequence Impedance (R1, X1) [pu]</td><td>0, 0.03</td><td>The impedance of the winding in the star equivalent.</td></tr><tr><td>Zero-Sequence Impedance (R0, X0) [pu]</td><td>0, 0.03</td><td>For faults to ground.</td></tr><tr><td>Tap (Ratio, Phase Shift)</td><td>1.0, 0</td><td>The phase shift belongs to the winding; a negative one means that winding lags. It is entered, not derived from the vector group.</td></tr><tr><td>Winding Connection</td><td>Grounded wye</td><td>As for a two-winding transformer.</td></tr><tr><td>Neutral Grounding Impedance [pu]</td><td>0, 0</td><td></td></tr><tr><td>Continuous Rating (Rate A) [MVA]</td><td></td><td>The sensitivity and contingency analyses use the Rate A of the winding.</td></tr></table></div>
+<ul>
+<li>Check that the winding order matches the buses on the diagram.</li>
+<li>In the contingency analysis every three-winding transformer can be taken out with one choice.</li>
+</ul>
+<p class="updated">Properties that appear in the file but that only the desktop program uses (study cases, time series and voltage stability) are not listed here. They are kept when you open and save the diagram.</p>
+<div class="pager"><a href="pf-switching.html">&larr; Switches</a><a href="pf-sources.html">Generator, battery, inverter &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

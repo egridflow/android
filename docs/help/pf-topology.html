@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network, bus, external feed, load - EGridFlow for Android</title>
+<meta name="description" content="The network settings, the bus, the external feed and the load in EGridFlow: properties, defaults and how the analyses use them.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html" aria-current="page">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Network, bus, external feed, load</h1>
+<h2 id="network">Network</h2>
+<p>The network is the diagram as a whole. It holds the settings that apply to every element and contains all of them.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>System Base Power [MVA]</td><td>100</td><td>The base of the per-unit values in the results. It changes how results are expressed, not what they are.</td></tr><tr><td>Nominal Frequency [Hz]</td><td>60</td><td>The frequency of the system. Set 50 for a 50 Hz network.</td></tr><tr><td>Name, Description, In Service</td><td></td><td>As for every element.</td></tr></table></div>
+<h2 id="bus">Bus</h2>
+<p>A bus is a point where equipment is joined and where a voltage is calculated. It is drawn as a bar. Loads, generators and feeds attach to a bus; two buses are joined by a line or a transformer, not directly.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Bus Number</td><td></td><td>A number for the bus. Files from other programs keep the numbers of the source.</td></tr><tr><td>Bus Type</td><td>PQ</td><td>Slack, PV (generator) or PQ (load) bus in the load flow. <em>Isolated</em>, as in MATPOWER, marks a bus that is out of the calculation.</td></tr><tr><td>Nominal Voltage [kV]</td><td>115</td><td>The voltage level of the bus, line to line.</td></tr><tr><td>Voltage (Magnitude, Angle) [pu]</td><td>1.0, 0.0</td><td>The voltage stored with the bus. A load flow starts from the voltages stored in the model, unless <em>Start from a flat voltage profile</em> is on.</td></tr><tr><td>Voltage Limits (Min, Max) [pu]</td><td>0.94, 1.06</td><td>The band the voltage must stay in. A bus outside it counts as a voltage violation in the load flow and the contingency analysis. Set the limits your standard asks for. A bus with none is judged against 0.90 and 1.10 pu.</td></tr><tr><td>Area Number, Zone Number</td><td>1, 1</td><td>Groups of buses. Kept in the file; the Android analyses do not use them.</td></tr></table></div>
+<ul><li>Every connected part of the network that you solve needs a reference: an external feed set to SLACK, or a slack bus.</li></ul>
+<h2 id="feed">External Feed</h2>
+<p>An external feed stands for the rest of the grid that is not drawn: a Th&eacute;venin source behind an impedance. In a load flow it normally acts as the slack bus. In a short circuit study it supplies the fault level of the grid.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Source Voltage (Magnitude, Angle) [kV]</td><td>115, 0</td><td>The voltage behind the impedance.</td></tr><tr><td>Positive-Sequence Impedance (R1, X1) [&Omega;]</td><td>0, 1</td><td>The impedance of the grid seen from the bus, for maximum fault current. It is the data of the short circuit study.</td></tr><tr><td>Zero-Sequence Impedance (R0, X0) [&Omega;]</td><td>0, 1</td><td>The same for the zero sequence, needed for faults to ground.</td></tr><tr><td>Minimum-Current Positive-Sequence Impedance (R1, X1) [&Omega;]</td><td>0, 0</td><td>The impedance of the grid when it is weakest, used for the minimum short circuit current of the IEC method. 0 means not given.</td></tr><tr><td>Minimum-Current Zero-Sequence Impedance (R0, X0) [&Omega;]</td><td>0, 0</td><td>The same for the zero sequence.</td></tr><tr><td>Load Flow Control Mode</td><td>SLACK</td><td>SLACK holds voltage and angle and takes whatever power the network needs. PV holds the voltage and gives the scheduled active power. PQ gives the scheduled active and reactive power.</td></tr><tr><td>Scheduled Active Power (PV, PQ) [MW]</td><td></td><td>The power given in PV and PQ mode.</td></tr><tr><td>Scheduled Reactive Power (PQ) [Mvar]</td><td></td><td>The reactive power given in PQ mode.</td></tr><tr><td>Minimum, Maximum Reactive Power [Mvar]</td><td>0, 0</td><td>Reactive limits in PV mode. 0 and 0 together mean no limits.</td></tr></table></div>
+<ul>
+<li>Leave one reference per electrical island as SLACK. A feed that stands for a scheduled import or export should be PQ or PV.</li>
+<li>Every feed that is in service adds to a fault, whatever its mode, so each needs its impedance.</li>
+<li>The load flow does not apply reactive limits to the slack bus. The report lists a machine there that ends outside its limits.</li>
+<li>An external feed does not take part in the sharing of lost power in the contingency analysis: changes of losses go to the slack bus.</li>
+</ul>
+<h2 id="load">Load</h2>
+<p>A load takes power from a bus. Its demand is given as active and reactive power at nominal voltage, and a model says how it changes with the voltage.</p>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr><tr><td>Load Power (P, Q) [MW, Mvar]</td><td>0, 0</td><td>The demand at nominal voltage. Positive takes power from the network.</td></tr><tr><td>Active Constant-Power Fraction</td><td>1.0</td><td>The share of the active demand that stays the same at any voltage.</td></tr><tr><td>Active Constant-Current Fraction</td><td>0</td><td>The share that varies with the voltage.</td></tr><tr><td>Active Constant-Impedance Fraction</td><td>0</td><td>The share that varies with the square of the voltage.</td></tr><tr><td>Reactive Constant-Power / Current / Impedance Fraction</td><td>1.0 / 0 / 0</td><td>As above, for the reactive demand.</td></tr></table></div>
+<ul>
+<li>The three fractions share the demand and should add up to 1. With the default, 1.0 constant power, the load takes the same P and Q at any voltage, which is the most demanding case for a weak network. Lower the constant-power share to let the load fall with the voltage.</li>
+<li>Loads add nothing to a fault in the Basic short circuit method and are left out of it.</li>
+</ul>
+<p class="updated">Properties that appear in the file but that only the desktop program uses (study cases, time series and voltage stability) are not listed here. They are kept when you open and save the diagram.</p>
+<div class="pager"><a href="pf-models.html">&larr; Models: overview and rating tiers</a><a href="pf-switching.html">Switches &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

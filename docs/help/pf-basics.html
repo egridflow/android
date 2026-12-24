@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power system basics, units and sign conventions - EGridFlow for Android</title>
+<meta name="description" content="The ideas every EGridFlow analysis uses: active and reactive power, per unit, bus types, units and sign conventions.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html" aria-current="page">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Power system basics, units and sign conventions</h1>
+<p>Every analysis rests on a few ideas. If they are familiar, skip to <a href="pf-loadflow.html">Load flow</a>. If not, ten minutes here saves a great deal of puzzling later.</p>
+<h2>Active power, reactive power and voltage</h2>
+<p>An AC network carries two kinds of power. <strong>Active power</strong> (P, in MW) does the work: it turns motors and lights lamps. <strong>Reactive power</strong> (Q, in Mvar) builds and collapses the magnetic and electric fields of lines, transformers and motors; it does no work, but the network cannot do without it. They are tied to quantities you can measure:</p>
+<ul><li>Active power flows from the end with the leading voltage angle to the one with the lagging angle. <strong>Angles say where active power goes.</strong></li><li>Reactive power flows from the end with the higher voltage magnitude to the lower. <strong>Voltage magnitudes say where reactive power goes.</strong></li></ul>
+<p>This is only approximately true, but it is the best thing to carry in the head when reading a result. It also explains the two kinds of generator control: a machine that holds its voltage supplies as much reactive power as that takes.</p>
+<h2>Per unit</h2>
+<p>Results are shown both in physical units and in per unit (pu): a quantity as a fraction of a base. A bus at 1.0 pu is at its nominal voltage; the usual healthy range is about 0.95 to 1.05 pu. With a system base power of 100 MVA, a load of 50 MW is 0.5 pu. Per unit makes transformers disappear from the arithmetic: a transformer joins buses of different voltage, but its impedance in per unit on a common base is the same seen from either side. The <strong>system base power</strong> is a setting of the network and does not change a result, only how the pu figures read.</p>
+<h2>Line and transformer model</h2>
+<p>A line is a series impedance, R + jX, with a small capacitance to ground along it (line charging). The resistance makes losses (I&sup2;R); the reactance, usually several times larger, makes the voltage fall and limits how much power the line can carry between two angles. A transformer is a series impedance with a ratio (the tap) and possibly a phase shift. A long lightly loaded line produces reactive power through its charging; a heavily loaded one absorbs it.</p>
+<h2>Bus types</h2>
+<p>A load flow knows two of the four quantities P, Q, voltage magnitude V and angle &theta; at each bus, and finds the other two. Which two depends on what is connected:</p>
+<div class="wide"><table><tr><th>Type</th><th>Known</th><th>Found</th><th>In EGridFlow</th></tr><tr><td>Slack</td><td>V, &theta;</td><td>P, Q</td><td>An external feed in mode SLACK (the default). One per electrical island.</td></tr><tr><td>PV</td><td>P, V</td><td>Q, &theta;</td><td>A generator or feed in mode PV. If it needs more reactive power than its limits allow, it stops holding the voltage and becomes PQ.</td></tr><tr><td>PQ</td><td>P, Q</td><td>V, &theta;</td><td>Loads, and feeds in mode PQ.</td></tr></table></div>
+<p>The slack bus is a mathematical need: someone must supply the losses, and nobody knows them until the solution is found. In a real system many machines share that task; in the model, one bus does. If the slack bus ends with an absurd output, the study is telling you that the generation and load you entered do not balance.</p>
+<h2>Why an analysis can fail</h2>
+<ul><li><strong>The data is wrong</strong>: a missing impedance, a unit entered in the wrong scale, a load far larger than the network. This is the commonest reason by far.</li><li><strong>The network is not connected to a slack bus.</strong> A part with no reference has no solution.</li><li><strong>The network cannot carry what is asked</strong>: load beyond the voltage stability limit has no operating point. That is a result, not a fault of the program.</li></ul>
+<h2>Units</h2>
+<p>Data is entered in physical units (kV, MVA, MW, Mvar, ohm, percent). The analyses work in per unit and show both.</p>
+<div class="wide"><table><tr><th>Quantity</th><th>Shown as</th></tr><tr><td>Voltage</td><td>kV, and per unit (pu) of the nominal voltage of the bus</td></tr><tr><td>Active power</td><td>MW</td></tr><tr><td>Reactive power</td><td>Mvar</td></tr><tr><td>Angle</td><td>degrees, against the reference (slack) bus</td></tr><tr><td>Loading</td><td>percent of the chosen rating</td></tr></table></div>
+<h2>Sign conventions</h2>
+<ul><li><strong>Generation</strong> is positive when it is injected into the network. A <strong>load</strong> is positive when it takes power out. A battery with positive power discharges.</li><li><strong>Branch flow</strong> is positive in the direction From to To, measured at the From end. A negative flow runs the other way.</li><li><strong>Reactive power</strong> is positive when it is delivered by a source (an overexcited generator, a capacitor) and negative when absorbed.</li><li><strong>Transformer phase shift</strong> is entered, not read from the vector group. Two windings: positive means the secondary lags (Dyn1 is +30, Dyn11 is &minus;30).</li></ul>
+<h2>Terms</h2>
+<div class="wide"><table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Bus</td><td>A point of the network at one voltage, drawn as a busbar. Switches can split one drawn busbar into several electrical buses.</td></tr><tr><td>Branch</td><td>A line or transformer between two buses.</td></tr><tr><td>Feeder, external feed</td><td>A source that stands for what lies beyond the diagram: a grid, an import. It has a control mode (SLACK, PV or PQ).</td></tr><tr><td>Slack bus</td><td>The reference. It holds voltage and angle and supplies whatever power the others do not, losses included.</td></tr><tr><td>Rating A, B, C</td><td>Continuous, short-term and emergency limits of a branch. See <a href="pf-models.html#ratings">Rating tiers</a>.</td></tr><tr><td>Contingency</td><td>The loss of an element, or several, studied to see whether the network stays within its limits.</td></tr><tr><td>Island</td><td>A part of the network that is electrically connected inside and cut off from the rest.</td></tr></table></div>
+<div class="pager"><span></span><a href="pf-models.html">Models: overview and rating tiers &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

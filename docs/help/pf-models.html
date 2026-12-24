@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models: overview and rating tiers - EGridFlow for Android</title>
+<meta name="description" content="The elements of an EGridFlow network, the properties common to all of them, and the three rating tiers A, B and C.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html" aria-current="page">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Models: overview</h1>
+<p>The network of a diagram is built from elements. Each symbol that you place is an element of one kind, and each kind has a set of properties. The following pages describe every kind: what it stands for, which properties it has, in which units, with which defaults, and how the analyses use them.</p>
+<div class="wide"><table><tr><th>Element</th><th>Palette group</th><th>Page</th></tr><tr><td>Network</td><td>The diagram as a whole</td><td><a href="pf-topology.html#network">Network</a></td></tr><tr><td>Bus</td><td>Topology</td><td><a href="pf-topology.html#bus">Bus</a></td></tr><tr><td>External feed</td><td>Topology</td><td><a href="pf-topology.html#feed">External Feed</a></td></tr><tr><td>Load</td><td>Topology</td><td><a href="pf-topology.html#load">Load</a></td></tr><tr><td>Switch</td><td>Switching: Breaker, Disconnector, Fuse, Recloser, Ground Switch</td><td><a href="pf-switching.html">Switches</a></td></tr><tr><td>AC line</td><td>Branches</td><td><a href="pf-branches.html#line">AC Line</a></td></tr><tr><td>HVDC link</td><td>Branches</td><td><a href="pf-branches.html#hvdc">HVDC Line and Converters</a></td></tr><tr><td>Two-winding transformer</td><td>Branches</td><td><a href="pf-branches.html#t2">Two-Winding Transformer</a></td></tr><tr><td>Three-winding transformer</td><td>Branches</td><td><a href="pf-branches.html#t3">Three-Winding Transformer</a></td></tr><tr><td>Generator</td><td>Generation and Storage</td><td><a href="pf-sources.html#generator">Generator</a></td></tr><tr><td>Battery</td><td>Generation and Storage</td><td><a href="pf-sources.html#battery">Battery</a></td></tr><tr><td>Inverter</td><td>Generation and Storage</td><td><a href="pf-sources.html#inverter">Inverter</a></td></tr><tr><td>Shunt compensator</td><td>Reactive Compensation: Shunt Capacitor, Shunt Reactor</td><td><a href="pf-compensation.html#shunt">Shunt Capacitor and Reactor</a></td></tr><tr><td>SVC</td><td>Reactive Compensation</td><td><a href="pf-compensation.html#svc">SVC</a></td></tr><tr><td>STATCOM</td><td>Reactive Compensation</td><td><a href="pf-compensation.html#statcom">STATCOM</a></td></tr></table></div>
+<h2>Common to all elements</h2>
+<div class="wide"><table><tr><th>Property</th><th>Default</th><th>Meaning</th></tr><tr><td>Name</td><td>BUS1, LD1 &hellip;</td><td>The name shown on the diagram and in the results.</td></tr><tr><td>Description</td><td></td><td>A free note about the element.</td></tr><tr><td>In Service</td><td>Yes</td><td>An element that is not in service is left out of every analysis. Use it to study the network with something taken out, without deleting it.</td></tr></table></div>
+<h2>Units and conventions</h2>
+<ul><li>The unit of a property is given in brackets after its name on these pages.</li><li>A property with two numbers, such as (R1, X1), has a field for each.</li><li>Per-unit values of equipment are on the equipment's own rated power, unless the page says otherwise.</li><li>A 0 for a limit or rating usually means <em>not given</em>.</li><li>See <a href="pf-basics.html">the basics page</a> for the sign conventions.</li></ul>
+<h2 id="ratings">Rating tiers A, B, C</h2>
+<p>Branches and transformers carry three ratings:</p>
+<div class="wide"><table><tr><th>Tier</th><th>Property</th><th>Meaning</th></tr><tr><td>Rate A</td><td>Continuous Rating (Rate A) [MVA]</td><td>What the equipment carries all the time.</td></tr><tr><td>Rate B</td><td>Short-Term Rating (Rate B) [MVA]</td><td>For a limited time, such as after the loss of another element.</td></tr><tr><td>Rate C</td><td>Emergency Rating (Rate C) [MVA]</td><td>The highest, for minutes.</td></tr></table></div>
+<h3>How the analyses use them</h3>
+<ul><li><strong>Load flow</strong> measures loading against the tier you choose in the wizard. A branch without the chosen rating is measured against its Rate A.</li><li><strong>Contingency analysis</strong> judges the base case against Rate A and the outages against the tier you choose.</li><li><strong>Sensitivity analysis</strong> has its own choice of tier for loading after an outage. Rate A stands in for a missing Rate B or C.</li></ul>
+<p>Enter all three if you have them. A branch without a rating cannot be checked for overload; the summaries count how many there were. A three-winding transformer has a Rate A for each winding. A rating given in amperes converts as MVA = &radic;3 &times; kV &times; A &divide; 1000.</p>
+<h2>Data that analyses need</h2>
+<p>When an analysis cannot run, or runs on a value that looks doubtful, the app says so. Typical causes: an element not connected, a missing nominal voltage or impedance, no slack bus, two parts of the network joined without a transformer where the voltages differ. Fix them and run again. See <a href="ui-analysis.html#when">When an analysis cannot run</a>.</p>
+<p class="updated">Properties that appear in the file but that only the desktop program uses (study cases, time series and voltage stability) are not listed here. They are kept when you open and save the diagram.</p>
+<div class="pager"><a href="pf-basics.html">&larr; Power system basics, units and signs</a><a href="pf-topology.html">Network, bus, external feed, load &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

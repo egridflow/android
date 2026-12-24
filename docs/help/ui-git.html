@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git repositories - EGridFlow for Android</title>
+<meta name="description" content="Open, edit, commit and push diagrams that are kept in a Git repository, from EGridFlow for Android.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html" aria-current="page">User interface</a><a href="pf-basics.html">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">User interface</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="ui-start.html">Getting started</a></li><li><a href="ui-files.html">Files, folders and settings</a></li><li><a href="ui-editor.html">The diagram editor</a></li><li><a href="ui-analysis.html">Running analyses and reading results</a></li><li><a href="ui-git.html" aria-current="page">Git repositories</a></li><li><a href="ui-pro.html">Pro and trial</a></li></ol></details>
+
+<h1>Git repositories</h1>
+<p>EGridFlow can work with diagrams that are kept in a Git repository, such as one on GitHub. The same repository can be used from your computer and your phone.</p>
+<p>Choose <strong>Git repositories</strong> in the menu on the left to start.</p>
+<h2>Add a repository</h2>
+<ol>
+<li>Tap <strong>+</strong>.</li>
+<li>Enter the address of the repository. It must be an <code>https://</code> address.</li>
+<li>Enter the branch, your user name, and an access token. See below for the token.</li>
+<li>Enter the name and email address to put in your commits.</li>
+<li>Tap <strong>Add</strong>. The app makes a full copy of the repository on your device.</li>
+</ol>
+<p>The list shows each repository. Tap one to open its diagrams, in the same kind of file view as the rest of the app. A Git icon marks the list of repositories.</p>
+<h2>Access token</h2>
+<p>To clone a private repository, and to push to any repository, the Git server needs to know who you are. EGridFlow uses an access token instead of a password.</p>
+<p>On GitHub, make a <strong>fine-grained personal access token</strong>:</p>
+<ol>
+<li>Choose the repository, or the repositories, that it may use.</li>
+<li>Under <strong>Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>. Read only is enough if you never push.</li>
+<li>Copy the token when GitHub shows it. GitHub shows it only once.</li>
+</ol>
+<p>If a push is refused with a message about permissions, the token most likely lacks <strong>Contents: Read and write</strong>, or it doesn't include that repository.</p>
+<p>The token is kept on your device, encrypted with a key that the device's secure storage keeps. To enter it again or change it, use <strong>Sign in</strong> in the menu of the repository's file view.</p>
+<h2>Edit, commit, pull and push</h2>
+<p>Open and edit a diagram as usual. In the file view of a repository the menu in the top right has:</p>
+<ul>
+<li><strong>Pull</strong>: bring in the changes that others pushed.</li>
+<li><strong>Commit</strong>: record your changes, with a message.</li>
+<li><strong>Push</strong>: send your commits to the server.</li>
+<li><strong>Sign in</strong>: enter or change the token.</li>
+</ul>
+<div class="note">Pull before you start work, so that you don't push over someone else's changes.</div>
+<h2>Remove a repository</h2>
+<p>Removing a repository from the list deletes its copy on the device, with every file in it. Changes that you did not push are lost. The repository on the server is not touched.</p>
+<h2>Move your repositories to another device</h2>
+<p>In the menu of the repository list, choose <strong>Export</strong> to save your list as a file. On the other device, choose <strong>Import</strong>.</p>
+<ul>
+<li>You choose which repositories go into the file.</li>
+<li>Access tokens are <strong>not</strong> included, unless you tick <strong>Include access tokens</strong>.</li>
+<li>If you include tokens, the file is encrypted with a passphrase that you choose, with at least 8 characters. The passphrase cannot be recovered. If you lose it, the file can't be opened.</li>
+<li>Delete the file when you are done. A file with tokens is as sensitive as the tokens.</li>
+</ul>
+<p>On import, the app clones each repository again. The files themselves are not in the export file.</p>
+
+<div class="pager"><a href="ui-analysis.html">&larr; Running analyses and reading results</a><a href="ui-pro.html">Pro and trial &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

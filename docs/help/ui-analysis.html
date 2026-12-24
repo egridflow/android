@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running analyses and reading results - EGridFlow for Android</title>
+<meta name="description" content="How to run load flow, contingency, short circuit and sensitivity analysis in EGridFlow for Android with the wizard, and how to read the Results tab and the figures on the diagram.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html" aria-current="page">User interface</a><a href="pf-basics.html">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">User interface</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="ui-start.html">Getting started</a></li><li><a href="ui-files.html">Files, folders and settings</a></li><li><a href="ui-editor.html">The diagram editor</a></li><li><a href="ui-analysis.html" aria-current="page">Running analyses and reading results</a></li><li><a href="ui-git.html">Git repositories</a></li><li><a href="ui-pro.html">Pro and trial</a></li></ol></details>
+
+<h1>Running analyses and reading results</h1>
+<p>Four analyses are available. The analysis button of the editor opens the <strong>wizard</strong>: the first page picks the analysis, the pages after it ask for what that analysis needs, and the last page says exactly what will run. Tap <strong>Run</strong> to start.</p>
+<div class="wide"><table><tr><th>Analysis</th><th>Free edition</th><th>What the wizard asks</th><th>Details</th></tr><tr><td>Load flow</td><td>Up to 30 buses</td><td>Solver settings and the rating tier</td><td><a href="pf-loadflow.html">Load flow</a></td></tr><tr><td>Contingency analysis</td><td>Up to 30 buses</td><td>Solver settings, which outages, limits, who makes up lost power</td><td><a href="pf-contingency.html">Contingency analysis</a></td></tr><tr><td>Short circuit</td><td>Pro (trial first)</td><td>Method, fault location, type and impedance</td><td><a href="pf-shortcircuit.html">Short circuit</a></td></tr><tr><td>Sensitivity analysis</td><td>Pro (trial first)</td><td>Study, transfer buses, outage elements, rating tier</td><td><a href="pf-sensitivity.html">Sensitivity analysis</a></td></tr></table></div>
+<h2>The wizard</h2>
+<ol>
+<li><strong>Choose the analysis.</strong> Each choice has a one-line description. The wizard remembers the last choice.</li>
+<li><strong>Set it up.</strong> The pages that follow are only those that apply: load flow has one page; contingency analysis has the solver settings and then the outages; short circuit has the method and the fault; sensitivity has the study, the buses and the outage.</li>
+<li><strong>Check the last page.</strong> It lists in words what will run, for example <em>Contingency analysis (N-1)</em>, which elements go out, the threshold for an overload, and who makes up lost power. If it is not what you meant, go back.</li>
+<li><strong>Run.</strong> While it runs the app shows that it is busy. The wizard remembers your settings for next time.</li>
+</ol>
+<p>A field with a value that cannot be used (a tolerance of zero, a negative resistance, a pre-fault voltage outside 0.8 to 1.2 pu, an empty outage list) is marked and stops you at <strong>Next</strong>, with the reason.</p>
+<h2>Where the results go</h2>
+<p>A finished analysis puts its results in two places at once:</p>
+<ul>
+<li>The <strong>Results tab</strong> of the editor's drawer: the summary, then the tables.</li>
+<li>The <strong>diagram</strong>: small result badges next to the elements.</li>
+</ul>
+<h3>The Results tab</h3>
+<ul><li><strong>Summary.</strong> The headline entries of the run: whether it converged, the totals, the counts of violations, the time taken. A warning entry is shown in the warning colour and a violation in the violation colour. The entry is also named, so nothing depends on seeing a colour.</li><li><strong>Tables.</strong> One table for each kind of result, such as Buses and Branches. Tap a <strong>column heading</strong> to sort by it ascending, tap again for descending, tap a third time to restore the order of the report.</li><li><strong>Diagram shows.</strong> For analyses with several views (contingency: the base case and each outage; sensitivity: an outage) a selector chooses which view the diagram displays. In a table, tapping a row that has a view (an outage, say) shows that view on the diagram.</li><li><strong>Clear results.</strong> A button at the foot of the tab takes the results off the tab and the diagram. It is also in the editor's menu.</li></ul>
+<h3>The figures on the diagram</h3>
+<p>Result badges sit next to the elements: above a busbar, in the middle of a connection, to the right of any other symbol. They are drawn over the diagram, are never saved in the file and are never in the way of selecting and dragging. An element that is out of service in the view shown (an outaged line, say) is marked <em>Out of service</em>.</p>
+<h2>Results go out of date</h2>
+<p>A result describes the diagram as it was when you tapped Run. If you change the diagram afterwards, or while the analysis runs, the Results tab says that the results are <strong>out of date</strong> and the badges are taken off the diagram. Do not read a number from an out-of-date report. Run the analysis again.</p>
+<h2>Good habits</h2>
+<ul><li>Read the <strong>summary first</strong>. If a run did not converge, nothing else in the report can be relied on.</li><li>Read warnings and notes before using a number: they list what was assumed, dropped or held fixed.</li><li>Run the <strong>load flow</strong> first. A network that does not solve there will not solve in the contingency analysis.</li><li>Quote results together with the name of the diagram and the date, and keep the diagram in a Git repository so you can reproduce them.</li></ul>
+<h2 id="when">When an analysis cannot run</h2>
+<p>The app shows the reason instead of a result. The common ones:</p>
+<div class="wide"><table><tr><th>Message or cause</th><th>What to do</th></tr><tr><td>The network has no source or no slack bus</td><td>Add an external feed set to SLACK, or make a bus a slack bus. Each island needs one.</td></tr><tr><td>The load flow did not converge</td><td>Suspect the data first: a missing or zero impedance, a load of the wrong size, a unit in the wrong scale. Then try <em>Start from a flat voltage profile</em>. See <a href="pf-loadflow.html#checks">Load flow: checks</a>.</td></tr><tr><td>The fault location is not connected</td><td>Pick a busbar that is connected to the energized network.</td></tr><tr><td>No outage is chosen</td><td>Choose at least one outage in the contingency analysis, or one element in the sensitivity analysis.</td></tr><tr><td>Both ends of the transfer are on one electrical bus, so nothing flows</td><td>Choose two different buses for the transfer.</td></tr><tr><td>An element chosen as an outage (or a bus chosen for the transfer) is no longer in the diagram</td><td>You deleted it after choosing it. Choose it again.</td></tr><tr><td>More than 50,000 outages</td><td>Reduce the list, or leave out the pairs (N-2). The number of outages is shown in the wizard.</td></tr><tr><td>A branch with zero reactance (sensitivity)</td><td>The DC model cannot use it. The message names the branch; correct its reactance.</td></tr></table></div>
+<p>A locked analysis, or a network over 30 buses after the trial, opens the purchase page instead: see <a href="ui-pro.html">Pro and trial</a>.</p>
+
+<div class="pager"><a href="ui-editor.html">&larr; The diagram editor</a><a href="ui-git.html">Git repositories &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>

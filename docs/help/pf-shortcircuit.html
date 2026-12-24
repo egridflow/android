@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short circuit - EGridFlow for Android</title>
+<meta name="description" content="The short circuit analysis in EGridFlow for Android: methods Basic, IEC 60909-0 and IEEE C37.010, fault types, every setting and how to read the results.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="index.html">EGridFlow <span>for Android</span></a>
+<nav><a href="index.html">Home</a><a href="ui-start.html">User interface</a><a href="pf-basics.html" aria-current="page">Power framework</a><a href="../privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+<span class="part">Power framework</span>
+<details class="toc"><summary>Pages in this part</summary><ol><li><a href="pf-basics.html">Power system basics, units and signs</a></li><li><a href="pf-models.html">Models: overview and rating tiers</a></li><li><a href="pf-topology.html">Network, bus, external feed, load</a></li><li><a href="pf-switching.html">Switches</a></li><li><a href="pf-branches.html">Lines, HVDC and transformers</a></li><li><a href="pf-sources.html">Generator, battery, inverter</a></li><li><a href="pf-compensation.html">Shunt, SVC and STATCOM</a></li><li><a href="pf-loadflow.html">Load flow</a></li><li><a href="pf-shortcircuit.html" aria-current="page">Short circuit</a></li><li><a href="pf-contingency.html">Contingency analysis</a></li><li><a href="pf-sensitivity.html">Sensitivity analysis</a></li><li><a href="pf-reference.html">Reference: definitions, limits, methods</a></li></ol></details>
+
+<h1>Short circuit</h1>
+<div class="note"><strong>Pro.</strong> The first time you run it, a free 30-day trial of Pro starts. See <a href="ui-pro.html">Pro and trial</a>.</div>
+<h2>1. What it answers</h2>
+<p>If a fault happens at a busbar, how large is the current, and how much does it stress the equipment? Circuit breakers and fuses must interrupt it, busbars and cables must carry it for a short time, and protection must see it. The answer fixes the ratings you buy and the settings you use.</p>
+<h2>2. When to use it, and when not</h2>
+<ul><li>Use it to check that breakers, switchgear and cables are rated above the fault current, and to find the fault level at a point.</li><li>Do not use it for the current that flows in normal operation (load flow) or for the time behaviour after the fault (dynamics, not offered).</li><li>It gives the current at an instant defined by the method. It is not a protection coordination study.</li></ul>
+<h2>3. What you need before you run</h2>
+<ul><li>A diagram with an <strong>external feed</strong> (its fault level or short-circuit data) and the sources that feed the fault: generators, inverters.</li><li>Line and transformer impedances, including zero sequence data if you want faults to ground.</li><li>Machine subtransient reactances. Where data is missing you can allow typical values; they are then listed with the result.</li><li>Every feed in service adds to a fault, whatever its load flow mode, so each needs its impedance.</li></ul>
+<h2>4. Theory in brief</h2>
+<p>Before the fault the network is balanced. A fault adds a disturbance that is solved by the method of <strong>symmetrical components</strong>: the network is represented by three separate networks, positive, negative and zero sequence, joined at the fault point in a way that depends on the fault type. Each has a Th&eacute;venin impedance Z1, Z2, Z0 seen from the fault. For a three-phase fault only the positive network counts: I = V / Z1, where V is the voltage before the fault. Other faults combine the sequence networks:</p>
+<div class="wide"><table><tr><th>Fault</th><th>Sequence networks</th><th>Typical result</th></tr><tr><td>Three-phase</td><td>Positive only</td><td>Often the highest at generating plants and in low-impedance networks</td></tr><tr><td>Single line to ground</td><td>Z1 + Z2 + Z0 in series</td><td>Can be higher than three-phase near solidly grounded transformers; limited by earthing</td></tr><tr><td>Line to line</td><td>Z1 and Z2 in parallel across the fault</td><td>About 87 % of the three-phase current</td></tr><tr><td>Double line to ground</td><td>Z1, Z2 and Z0 in parallel</td><td>Between the others; depends on earthing</td></tr></table></div>
+<p>The fault level S is the three-phase fault current times the voltage times &radic;3, in MVA. A larger S means a stronger grid and a smaller impedance.</p>
+<h2>5. Settings</h2>
+<h3>Method</h3>
+<div class="wide"><table><tr><th>Method</th><th>Gives</th><th>Leaves out</th></tr><tr><td>Basic (1.0 pu)</td><td>Fault currents with every bus at 1.0 pu</td><td>Loads, line charging, inverters, batteries; no factors of a standard</td></tr><tr><td>IEC 60909-0</td><td>Maximum or minimum initial current, peak current</td><td>Motors, power station units, doubly fed machines, breaking and thermal currents, HVDC converters, STATCOMs</td></tr><tr><td>IEEE C37.010</td><td>Symmetrical current, X/R, first cycle and interrupting duties</td><td>Factors for local sources, motors, delayed duty, comparison with breaker ratings, low voltage breakers, inverters, batteries, HVDC converters, STATCOMs</td></tr></table></div>
+<h3>Calculation</h3>
+<div class="wide"><table><tr><th>Field</th><th>Default</th><th>Meaning</th></tr><tr><td>Method</td><td>Basic</td><td>Basic: every bus at 1.0 pu before the fault, no factor of a standard. IEC 60909-0. IEEE C37.010 (E/X, for breaker duties).</td></tr><tr><td>Current (IEC)</td><td>Maximum</td><td>Maximum or minimum. The maximum sizes equipment; the minimum checks that protection operates.</td></tr><tr><td>Low voltage tolerance (IEC)</td><td>10 %</td><td>6 % or 10 %. For low voltage networks; it sets the voltage factor c.</td></tr><tr><td>Contact parting (cycles) (IEEE)</td><td>2</td><td>The minimum contact parting time of the circuit breaker: 1.5 for a breaker that interrupts in 2 cycles, 2 for 3 cycles, 3 for 5 cycles and 4 for 8 cycles.</td></tr><tr><td>Voltage before fault (pu) (IEEE)</td><td>1.0</td><td>Between 0.8 and 1.2 pu. The highest voltage that is usual at the fault.</td></tr><tr><td>Assume typical values where data is missing</td><td>Off</td><td>A standard may need data that the model does not have. Without this option the run names what is missing. With it, typical values are taken, and listed with the results.</td></tr></table></div>
+<h3>Fault</h3>
+<div class="wide"><table><tr><th>Field</th><th>Default</th><th>Meaning</th></tr><tr><td>Location</td><td></td><td>The busbar that is faulted.</td></tr><tr><td>Type</td><td>Three-phase bolted</td><td>Three-phase bolted, three-phase with impedance, single line to ground, line to line, or double line to ground.</td></tr><tr><td>Resistance (&Omega;), Reactance (&Omega;)</td><td>0, 0</td><td>The impedance of the fault. A bolted fault has none. Enter zero or more.</td></tr><tr><td>Include the zero sequence</td><td>On</td><td>Faults to ground are always calculated with it.</td></tr></table></div>
+<p>IEC 60909-0 and IEEE C37.010 need data that older diagrams may not have: machine reactances, rated voltages and power factors, conductor end temperatures, zero-sequence data. Run the analysis once without the typical values to see what the standard asks for, then enter the data that you have.</p>
+<ul><li>Phase shifts are entered, not derived from the vector group. Without them, phase voltages across a delta-star transformer are wrong.</li><li>The symbol standard (ANSI / IEEE or IEC 60617) changes how a diagram is drawn, not which method is used.</li></ul>
+<h2>6. Reading the results</h2>
+<div class="wide"><table><tr><th>Entry</th><th>Meaning</th></tr><tr><td>Fault at</td><td>The bus and its nominal voltage.</td></tr><tr><td>Fault type, Method</td><td>What was calculated, and by which method.</td></tr><tr><td>Voltage before the fault</td><td>The voltage taken before the fault: 1.0 pu for the Basic method, the chosen voltage for IEEE, the factor c for IEC.</td></tr><tr><td>Fault current (I; I&Prime;k for IEC)</td><td>The current of the fault.</td></tr><tr><td>Voltage factor c (IEC)</td><td>The factor of the standard that was used.</td></tr><tr><td>Fault level (IEC S&Prime;k)</td><td>The fault level in MVA.</td></tr><tr><td>From converters</td><td>The part of the current that comes from inverters and batteries, where the method counts them.</td></tr><tr><td>Assumed values</td><td>How many values the run took as typical (with the option on).</td></tr><tr><td>Time</td><td>How long the calculation took.</td></tr></table></div>
+<h3>IEEE C37.010 duties</h3>
+<p>These are the values to compare with the ratings of a breaker. <strong>The report does not compare them for you.</strong></p>
+<div class="wide"><table><tr><th>Entry</th><th>Meaning</th></tr><tr><td>X/R at the fault</td><td>The ratio of reactance to resistance at the fault.</td></tr><tr><td>Contact parting</td><td>The contact parting time you chose.</td></tr><tr><td>Multiplying factor</td><td>The factor that makes the interrupting duty from the symmetrical current, for the chosen contact parting time.</td></tr><tr><td>Interrupting duty</td><td>The current that a breaker must interrupt.</td></tr><tr><td>Peak and interrupting kA</td><td>The peak current and the interrupting current, in kA.</td></tr></table></div>
+<h3>Tables</h3>
+<div class="wide"><table><tr><th>Table</th><th>Shows</th></tr><tr><td>Voltages during the fault</td><td>The phase voltages Va, Vb, Vc (kV) at each bus, and V min in pu. The buses near the fault sag the most.</td></tr><tr><td>Assumed values</td><td>The data that the run took as typical, with the value taken. Only with Assume typical values.</td></tr><tr><td>Limitations</td><td>What the method left out for this network, such as motors or inverters. Read it before you use a result.</td></tr></table></div>
+<div class="warn">IEEE C37.010 has been checked far less than IEC 60909-0. See <a href="pf-reference.html#validation">Validation</a>.</div>
+<h2>7. Worked example</h2>
+<p>A grid of fault level 500 MVA feeds an 11 kV bus. The impedance is U&sup2;/S = 121/500 = 0.242 &Omega;. With 1.0 pu before the fault: I<sub>k</sub> = 500 / (&radic;3 &times; 11) = 26.2 kA. With IEC 60909 at maximum current the voltage factor c is 1.10 for this voltage, so the current is 1.10 &times; 26.2 = 28.9 kA. The numbers are from hand calculation, not a copy of a program run: enter the same feed in a diagram, run both methods, and compare.</p>
+<h2>8. Checks and warnings</h2>
+<ul><li><strong>No feed or source:</strong> nothing drives the fault current. Check the diagram.</li><li><strong>Missing zero sequence data:</strong> a fault to ground cannot be calculated, or uses typical values if allowed.</li><li><strong>Assumed values:</strong> read that table before using a result as a rating decision.</li></ul>
+<h2>9. Limitations and assumptions</h2>
+<ul><li>Balanced network before the fault, linear elements, no load current except as the method specifies.</li><li>One fault at one busbar at a time. No simultaneous faults, no open-conductor faults.</li><li>The results follow the standard in the setting you choose; they do not replace a manufacturer's rating check.</li></ul>
+<h2>Related</h2>
+<ul><li>IEC 60909-0, <em>Short-circuit currents in three-phase a.c. systems</em>.</li><li>IEEE C37.010, <em>Application guide for AC high-voltage circuit breakers</em>.</li><li>Grainger and Stevenson, <em>Power System Analysis</em>: symmetrical components and fault analysis.</li></ul>
+<div class="pager"><a href="pf-loadflow.html">&larr; Load flow</a><a href="pf-contingency.html">Contingency analysis &rarr;</a></div>
+</main>
+<footer><div>EGridFlow for Android &middot; Questions or problems: <a href="mailto:admin@egridflow.com">admin@egridflow.com</a></div></footer>
+</body>
+</html>
